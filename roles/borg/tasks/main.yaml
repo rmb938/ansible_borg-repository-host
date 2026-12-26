@@ -51,6 +51,6 @@
   ansible.posix.authorized_key:
     user: "{{ item.0.user }}"
     key: "{{ item.1 }}"
-    key_options: 'command="cd /home/{{ item.0.user }}/{{ item.0.host }};borg serve --restrict-to-path /home/{{ item.0.user }}/{{ item.0.host }}",restrict'
+    key_options: 'command="cd /home/{{ item.0.user }}/{{ item.0.host }};borg serve --restrict-to-repository /home/{{ item.0.user }}/{{ item.0.host }}",restrict'
     manage_dir: true
   loop: "{{ repositories | subelements('ssh_keys') }}"
