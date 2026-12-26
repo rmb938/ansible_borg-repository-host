@@ -47,10 +47,13 @@
     state: directory
   with_items: "{{ repositories }}"
 
+# All of a user's keys go in one newline-separated key string so that
+# exclusive removes any key not listed (exclusive is per loop iteration).
 - name: Setup ssh keys
   ansible.posix.authorized_key:
-    user: "{{ item.0.user }}"
-    key: "{{ item.1 }}"
-    key_options: 'command="cd /home/{{ item.0.user }}/{{ item.0.host }};borg serve --restrict-to-repository /home/{{ item.0.user }}/{{ item.0.host }}",restrict'
+    user: "{{ item.user }}"
+    key: "{{ item.ssh_keys | join('\n') }}"
+    key_options: 'command="cd /home/{{ item.user }}/{{ item.host }};borg serve --restrict-to-repository /home/{{ item.user }}/{{ item.host }}",restrict'
+    exclusive: true
     manage_dir: true
-  loop: "{{ repositories | subelements('ssh_keys') }}"
+  loop: "{{ repositories }}"
